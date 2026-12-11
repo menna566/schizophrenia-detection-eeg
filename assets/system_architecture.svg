@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.12"/></filter>
+</defs>
+<rect width="1240" height="700" fill="#ffffff"/>
+<text x="620" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Schizophrenia Detection from EEG: System Architecture</text>
+<rect x="30" y="65" width="1180" height="265" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="30" y="65" width="230" height="34" rx="16" fill="#2563eb"/><rect x="30" y="82" width="230" height="17" fill="#2563eb"/>
+<text x="145" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">1 · Model Development</text>
+<g filter="url(#sh)"><rect x="55" y="115" width="205" height="185" rx="12" fill="#ffffff" stroke="#334155" stroke-width="2"/></g>
+<rect x="55" y="115" width="205" height="36" rx="12" fill="#334155"/><rect x="55" y="139" width="205" height="12" fill="#334155"/>
+<text x="157.5" y="139" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">①  EEG Raw Data</text>
+<text x="157.5" y="175" text-anchor="middle" font-size="13" fill="#334155">ERP data · 81 subjects</text>
+<text x="157.5" y="196" text-anchor="middle" font-size="13" fill="#334155">746,497 records</text>
+<text x="157.5" y="217" text-anchor="middle" font-size="13" fill="#334155">9 channels + time</text>
+<text x="157.5" y="238" text-anchor="middle" font-size="13" fill="#334155">Labels: SZ / Healthy</text>
+<g filter="url(#sh)"><rect x="290" y="115" width="205" height="185" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/></g>
+<rect x="290" y="115" width="205" height="36" rx="12" fill="#2563eb"/><rect x="290" y="139" width="205" height="12" fill="#2563eb"/>
+<text x="392.5" y="139" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">②  Preprocessing</text>
+<text x="392.5" y="175" text-anchor="middle" font-size="13" fill="#334155">Undersampling (balance)</text>
+<text x="392.5" y="196" text-anchor="middle" font-size="13" fill="#334155">Remove NA &amp; duplicates</text>
+<text x="392.5" y="217" text-anchor="middle" font-size="13" fill="#334155">Standardisation</text>
+<text x="392.5" y="238" text-anchor="middle" font-size="13" fill="#334155">Reshape to 3D / 4D</text>
+<g filter="url(#sh)"><rect x="525" y="115" width="205" height="185" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/></g>
+<rect x="525" y="115" width="205" height="36" rx="12" fill="#2563eb"/><rect x="525" y="139" width="205" height="12" fill="#2563eb"/>
+<text x="627.5" y="139" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">③  Model Training</text>
+<text x="627.5" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">CNN</text>
+<text x="627.5" y="196" text-anchor="middle" font-size="13" fill="#334155">2 × Conv2D + MaxPool</text>
+<text x="627.5" y="217" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">LSTM</text>
+<text x="627.5" y="238" text-anchor="middle" font-size="13" fill="#334155">4 × LSTM + Dropout</text>
+<text x="627.5" y="259" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Hybrid  Conv1D + LSTM</text>
+<g filter="url(#sh)"><rect x="760" y="115" width="205" height="185" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/></g>
+<rect x="760" y="115" width="205" height="36" rx="12" fill="#2563eb"/><rect x="760" y="139" width="205" height="12" fill="#2563eb"/>
+<text x="862.5" y="139" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">④  Evaluation</text>
+<text x="862.5" y="175" text-anchor="middle" font-size="13" fill="#334155">Unseen test data</text>
+<text x="862.5" y="196" text-anchor="middle" font-size="13" fill="#334155">Accuracy · Precision</text>
+<text x="862.5" y="217" text-anchor="middle" font-size="13" fill="#334155">Recall · F1-score</text>
+<text x="862.5" y="238" text-anchor="middle" font-size="13" fill="#334155">No overfitting</text>
+<g filter="url(#sh)"><rect x="995" y="115" width="190" height="185" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/></g>
+<rect x="995" y="115" width="190" height="36" rx="12" fill="#0d9488"/><rect x="995" y="139" width="190" height="12" fill="#0d9488"/>
+<text x="1090.0" y="139" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">⑤  Trained Models</text>
+<text x="1090.0" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">LSTM   91.87 %</text>
+<text x="1090.0" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">CNN     88.09 %</text>
+<text x="1090.0" y="217" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Hybrid  85.74 %</text>
+<text x="1090.0" y="238" text-anchor="middle" font-size="13" fill="#334155">TensorFlow / Keras</text>
+<line x1="260" y1="207.5" x2="286" y2="207.5" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="495" y1="207.5" x2="521" y2="207.5" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="730" y1="207.5" x2="756" y2="207.5" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="965" y1="207.5" x2="991" y2="207.5" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="30" y="360" width="1180" height="315" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="30" y="360" width="230" height="34" rx="16" fill="#d97706"/><rect x="30" y="377" width="230" height="17" fill="#d97706"/>
+<text x="145" y="383" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">2 · Web Application (Django)</text>
+<g filter="url(#sh)"><rect x="55" y="430" width="170" height="200" rx="12" fill="#ffffff" stroke="#334155" stroke-width="2"/></g>
+<rect x="55" y="430" width="170" height="36" rx="12" fill="#334155"/><rect x="55" y="454" width="170" height="12" fill="#334155"/>
+<text x="140.0" y="454" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">User</text>
+<text x="140.0" y="490" text-anchor="middle" font-size="13" fill="#334155">Researcher</text>
+<text x="140.0" y="511" text-anchor="middle" font-size="13" fill="#334155">or clinician</text>
+<text x="140.0" y="532" text-anchor="middle" font-size="13" fill="#334155"></text>
+<text x="140.0" y="553" text-anchor="middle" font-size="13" fill="#334155">uploads EEG</text>
+<text x="140.0" y="574" text-anchor="middle" font-size="13" fill="#334155">experiment (CSV)</text>
+<g filter="url(#sh)"><rect x="265" y="430" width="250" height="200" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/></g>
+<rect x="265" y="430" width="250" height="36" rx="12" fill="#d97706"/><rect x="265" y="454" width="250" height="12" fill="#d97706"/>
+<text x="390.0" y="454" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Frontend (GUI)</text>
+<text x="390.0" y="490" text-anchor="middle" font-size="13" fill="#334155">Sign up &amp; email verification</text>
+<text x="390.0" y="511" text-anchor="middle" font-size="13" fill="#334155">Login / password reset</text>
+<text x="390.0" y="532" text-anchor="middle" font-size="13" fill="#334155">Create new experiment</text>
+<text x="390.0" y="553" text-anchor="middle" font-size="13" fill="#334155">Upload EEG CSV files</text>
+<text x="390.0" y="574" text-anchor="middle" font-size="13" fill="#334155">Choose model · Run experiment</text>
+<g filter="url(#sh)"><rect x="555" y="430" width="190" height="200" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/></g>
+<rect x="555" y="430" width="190" height="36" rx="12" fill="#d97706"/><rect x="555" y="454" width="190" height="12" fill="#d97706"/>
+<text x="650.0" y="454" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">File Validation</text>
+<text x="650.0" y="490" text-anchor="middle" font-size="13" fill="#334155">CSV format check</text>
+<text x="650.0" y="511" text-anchor="middle" font-size="13" fill="#334155">Empty file / rows</text>
+<text x="650.0" y="532" text-anchor="middle" font-size="13" fill="#334155">Empty columns</text>
+<text x="650.0" y="553" text-anchor="middle" font-size="13" fill="#334155">→ file validated</text>
+<g filter="url(#sh)"><rect x="785" y="430" width="200" height="200" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/></g>
+<rect x="785" y="430" width="200" height="36" rx="12" fill="#d97706"/><rect x="785" y="454" width="200" height="12" fill="#d97706"/>
+<text x="885.0" y="454" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Backend</text>
+<text x="885.0" y="490" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Authentication</text>
+<text x="885.0" y="511" text-anchor="middle" font-size="13" fill="#334155">User &amp; session handling</text>
+<text x="885.0" y="532" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Apply trained model</text>
+<text x="885.0" y="553" text-anchor="middle" font-size="13" fill="#334155">Predict SZ / Healthy</text>
+<g filter="url(#sh)"><rect x="1025" y="430" width="170" height="200" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/></g>
+<rect x="1025" y="430" width="170" height="36" rx="12" fill="#7c3aed"/><rect x="1025" y="454" width="170" height="12" fill="#7c3aed"/>
+<text x="1110.0" y="454" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Database</text>
+<text x="1110.0" y="490" text-anchor="middle" font-size="13" fill="#334155">Users &amp; profiles</text>
+<text x="1110.0" y="511" text-anchor="middle" font-size="13" fill="#334155">Experiments</text>
+<text x="1110.0" y="532" text-anchor="middle" font-size="13" fill="#334155">Uploaded CSV files</text>
+<text x="1110.0" y="553" text-anchor="middle" font-size="13" fill="#334155">Results &amp; history</text>
+<line x1="225" y1="530.0" x2="261" y2="530.0" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="515" y1="530.0" x2="551" y2="530.0" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="745" y1="530.0" x2="781" y2="530.0" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="985" y1="530.0" x2="1021" y2="530.0" stroke="#475569" stroke-width="2" marker-end="url(#ar)"/>
+<text x="1003.0" y="522.0" text-anchor="middle" font-size="12" fill="#475569" font-style="italic">save</text>
+<path d="M 1090 300 L 1090 345 L 885 345 L 885 426" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<text x="1145" y="322" text-anchor="middle" font-size="12" fill="#475569" font-style="italic">deploy models</text>
+<path d="M 885 630 L 885 662 L 140 662 L 140 634" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<text x="512" y="655" text-anchor="middle" font-size="12" fill="#475569" font-style="italic">Result: Healthy / Schizophrenia + experiment history</text>
+</svg>

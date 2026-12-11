@@ -44,7 +44,7 @@ flowchart LR
     E --> F[Clinician / researcher<br/>uploads EEG CSV → gets result]
 ```
 
-<p align="center"><img src="assets/pipeline.png" width="45%"> <img src="assets/workflow.png" width="50%"></p>
+<p align="center"><img src="assets/system_architecture.svg" alt="System architecture" width="100%"></p>
 
 ---
 
