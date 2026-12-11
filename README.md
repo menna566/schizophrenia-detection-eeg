@@ -31,18 +31,7 @@ This project uses **EEG signals** (the electrical activity of the brain) and **d
 
 ---
 
-## 🔄 System Workflow
-
-```mermaid
-flowchart LR
-    A[(EEG raw data<br/>81 subjects)] --> B[Preprocessing<br/>balance · clean · standardise · reshape]
-    B --> C1[CNN]
-    B --> C2[LSTM]
-    B --> C3[Hybrid CNN-LSTM]
-    C1 & C2 & C3 --> D[Evaluation<br/>accuracy · precision · recall · F1]
-    D --> E[Django web app]
-    E --> F[Clinician / researcher<br/>uploads EEG CSV → gets result]
-```
+## 🔄 System Architecture
 
 <p align="center"><img src="assets/system_architecture.svg" alt="System architecture" width="100%"></p>
 
