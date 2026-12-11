@@ -11,7 +11,7 @@ B.Sc. Graduation Project · Faculty of Computers and Artificial Intelligence, Ca
 ![Django](https://img.shields.io/badge/Django-4.2-092E20?logo=django&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-UI-7952B3?logo=bootstrap&logoColor=white)
 
-📄 **[Project Poster (PDF)](Poster.pdf)**
+📄 **[Project Poster (PDF)](Poster.pdf)** · 📘 **[Full Graduation Documentation (PDF)](documentation/Graduation-Full-Documentation.pdf)**
 
 </div>
 
@@ -143,6 +143,8 @@ Open http://127.0.0.1:8000.
 ```
 .
 ├── Poster.pdf              # project poster
+├── documentation/
+│   └── Graduation-Full-Documentation.pdf   # full project report (57 pages)
 ├── README.md
 ├── manage.py
 ├── requirements.txt
