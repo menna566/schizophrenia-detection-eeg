@@ -1,2 +1,4 @@
 Django==4.2.1
+django-crispy-forms==2.0
+crispy-bootstrap3==2022.1
 six

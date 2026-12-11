@@ -23,11 +23,13 @@ Schizophrenia is a psychiatric disorder characterised by hallucinations, delusio
 
 This project uses **EEG signals** (the electrical activity of the brain) and **deep learning** to support an **objective and early diagnosis**. Researchers and clinicians can upload EEG recordings to a web application, choose a trained model and see the result.
 
-| Model | Accuracy on unseen data |
-|---|:---:|
-| 🥇 **LSTM** | **91.87 %** |
-| CNN | 88.09 % |
-| Hybrid (Conv1D + LSTM) | 85.74 % |
+| Model | Accuracy | Precision | Recall | F1-score |
+|---|:---:|:---:|:---:|:---:|
+| 🥇 **LSTM** | **91.87 %** | **91.83 %** | **91.92 %** | **91.87 %** |
+| CNN | 88.09 % | 89.84 % | 86.02 % | 87.84 % |
+| Hybrid (CNN–LSTM) | 85.74 % | 88.47 % | 82.18 % | 85.21 % |
+
+*Evaluated on unseen test data.*
 
 ---
 
@@ -39,6 +41,7 @@ This project uses **EEG signals** (the electrical activity of the brain) and **d
 
 ## 📊 Dataset
 
+- Public dataset: [EEG data from a basic sensory task in schizophrenia (Kaggle)](https://www.kaggle.com/broach/button-tone-sz), based on Ford et al., *Schizophrenia Bulletin*, 2014.
 - EEG recordings of **81 subjects**. The raw per-subject files were too large to model directly, so the provided **`ERPdata`** file was used: preprocessed event-related potential (ERP) data for all subjects.
 - **746,497 records** and **10 features**: 9 EEG channels plus the time of each sample.
 - A **demographic file** gives the label of each subject: `1` = schizophrenia (SZ), `0` = healthy.
@@ -57,7 +60,7 @@ This project uses **EEG signals** (the electrical activity of the brain) and **d
 ## 🏗️ Model Architectures
 
 ### CNN
-2 × Conv2D (32 and 64 filters) with dropout and batch normalisation → 2 × MaxPooling (1, 2) → Flatten → sigmoid output.
+Conv2D (32 filters, 1×3) → MaxPooling (1, 2) → Conv2D (64 filters, 1×3) → MaxPooling (1, 2) → Flatten → Dense (128, ReLU) → Dropout (0.5) → sigmoid output.
 
 <p align="center"><img src="assets/cnn_architecture.png" width="75%"></p>
 
@@ -70,7 +73,7 @@ flowchart LR
 ```
 
 ### Hybrid CNN–LSTM
-2 × Conv1D (64 filters) → 1 × LSTM → Flatten → sigmoid output.
+2 × Conv1D (64 filters) → MaxPooling1D (2) → Dropout (0.5) → LSTM (100 units) → Dropout (0.5) → Flatten → sigmoid output.
 
 <p align="center"><img src="assets/hybrid_architecture.png" width="90%"></p>
 
@@ -108,6 +111,8 @@ flowchart TB
     P --> DB
     M --> F[(Uploaded EEG CSV files)]
 ```
+
+> **Note:** this repository contains the web application source code, the poster and the full project documentation. The model training notebooks and the trained model weights are not included.
 
 ### Tech stack
 
